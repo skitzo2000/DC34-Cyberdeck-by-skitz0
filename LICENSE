@@ -1,0 +1,44 @@
+# Licensing
+
+This repository holds four different kinds of work, and each is licensed with the
+licence written for that kind. Full texts are in [`LICENSES/`](LICENSES/).
+
+| What | Where | Licence |
+|---|---|---|
+| **Hardware designs** — the PCB, gerbers, netlist, schematic, footprints, and the printed parts | `hardware/**` (`.kicad_*`, `.net`, `.gbr`, `.drl`, `.stl`, `.zip` fab packages) | **CERN-OHL-P-2.0** |
+| **Software** — generators, scripts, device-tree sources | `hardware/backplane/*.py`, `hardware/overlays/*.dts` | **MIT** |
+| **Documentation** — the build guide, every README, everything in `docs/` | `guide/**`, `docs/**`, `**/*.md` | **CC-BY-SA-4.0** |
+| **Third-party footprints** — the Flipper GPIO connectors | `hardware/backplane/footprints/FLIPPER-GPIO-*.kicad_mod` | **BSD-2-Clause**, upstream — see [`ATTRIBUTION.md`](hardware/backplane/footprints/ATTRIBUTION.md) |
+
+Copyright © 2026 skitz0, except where noted otherwise.
+
+## What that means in practice
+
+**Build this deck, sell decks you build, modify the board, cut the chassis differently, put
+it in a product.** None of the three licences stops you, and that's deliberate — CERN-OHL-**P**
+is the permissive variant, picked over the reciprocal one so this design can be lifted without
+dragging obligations into whatever you attach it to.
+
+What's asked in return:
+
+- **Keep the copyright and licence notices** on the files you take. That's the whole of the
+  CERN-OHL-P and MIT obligation.
+- **If you republish the docs or the guide** — modified or not — credit them and keep them
+  under CC-BY-SA-4.0. Share-alike covers the docs only, not the hardware and not anything you
+  build.
+
+No warranty of any kind. It's a soldering project running off a USB supply, and both licences
+disclaim liability in the usual way. Read Section 8 of CERN-OHL-P if you're planning to
+manufacture at scale.
+
+## SPDX
+
+For tooling:
+
+```
+hardware/**            SPDX-License-Identifier: CERN-OHL-P-2.0
+hardware/**/*.py       SPDX-License-Identifier: MIT
+hardware/overlays/*    SPDX-License-Identifier: MIT
+guide/**  docs/**  *.md    SPDX-License-Identifier: CC-BY-SA-4.0
+hardware/backplane/footprints/FLIPPER-GPIO-*    SPDX-License-Identifier: BSD-2-Clause
+```

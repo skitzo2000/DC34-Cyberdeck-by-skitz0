@@ -1,0 +1,22 @@
+# Card images live in GitHub Releases, never in the repo
+*.img
+*.img.xz
+*.iso
+
+# KiCad session, lock and backup files
+*.kicad_prl
+*-backups/
+_autosave-*
+*.lck
+~*.lck
+fp-info-cache
+
+# KiCad / build scratch
+*.dsn
+*.ses
+*.net-bak
+
+# OS noise
+.DS_Store
+Thumbs.db
+*~
