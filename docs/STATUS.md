@@ -19,17 +19,24 @@ Facts about the current build — read it as a map, not a warning label.
 | Radio socket J6 | addressable once its chip-select is declared |
 | Tool catalogue | installed and reachable from the HMI |
 
-## Not yet run on hardware
+## Not yet run on a panel
 
-| | |
-|---|---|
-| **First-boot credential flow** | 37 tests cover it, including the full tap-to-credentials path, but it has never run on a panel. It is a first-run branch only a deck with no prior state can take, so re-testing a configured deck doesn't exercise it. |
-| **NPU end-to-end** | `vipcore.ko` builds and loads and `/dev/vipcore` appears; an inference has not been re-run on a current deck. |
-| **Ethernet driver** | `dwmac-sun60iw2` builds and installs; link-up not re-confirmed on a current deck. |
+**The first-boot credential flow.** 37 tests cover it, including the full tap-to-credentials
+path. It's a first-run branch only a deck with no prior state can take, so re-testing a
+configured deck doesn't exercise it.
 
-If the credential flow doesn't appear on a fresh card, check `/etc/cyberdeck/credentials-set` is
-absent and look for the "no credentials on this deck" line in `journalctl -u fb-hmi`. If it
-appears but can't be completed, the serial console is root.
+If it doesn't appear on a fresh card, check `/etc/cyberdeck/credentials-set` is absent and look
+for the "no credentials on this deck" line in `journalctl -u fb-hmi`. The serial console is the
+way in either way.
+
+## How the image is built
+
+The card image is provisioned in an **emulated arm64 chroot on a workstation**, not on a deck —
+`binfmt_misc` runs the arm64 userspace, and everything provisioning does (apt, a venv, dtc, two
+out-of-tree module builds) is userspace. Armbian builds its images the same way. The result is
+then stripped of every per-deck secret and shrunk.
+
+That's why a new image takes about half an hour and doesn't occupy the hardware.
 
 ## How the deck ships
 
