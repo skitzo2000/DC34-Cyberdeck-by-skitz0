@@ -3,9 +3,9 @@
 Ordered checklist for first assembly and power-up of the fabbed v2 backplane. Goal of this pass:
 **working TFT + working front buttons.** Radios, joystick, encoder, Flipper header come later.
 
-> **⚠ Board #2 is the only living A7S.** Rev1's header mirror killed board #1 the moment it was
-> seated. v2 is verified pin-for-pin on paper ([refs/HEADER-MATE-VERIFICATION.md](refs/HEADER-MATE-VERIFICATION.md))
-> but **not yet fab-verified** — every powered step below is gated by an ohmmeter step first.
+> **Every powered step below is gated by an ohmmeter step first.** The socket mate is verified
+> pin-for-pin on paper ([refs/HEADER-MATE-VERIFICATION.md](refs/HEADER-MATE-VERIFICATION.md)), and
+> checking the rails against ground before applying power costs a minute and protects the SBC.
 
 **As-built power tree (netlist truth — simpler than the §5 design-doc vision, no LDO / no load switch):**
 
@@ -24,7 +24,7 @@ A7S 3V3 (J1.1, J1.17) -> F2 (polyfuse)    -> +3V3 -> radio sockets J5.2/J6.2, C1
 
 ## Phase 0 — bare board, before/while soldering (ohmmeter only)
 
-- [ ] **The rev1-killer check** (bare board): J1 pads **1, 2, 4, 17 → any GND pad** (J1.6/9/14/20/25/30,
+- [ ] **The supply-to-ground check** (bare board): J1 pads **1, 2, 4, 17 → any GND pad** (J1.6/9/14/20/25/30,
       J2.4/9) all read **OPEN**. J1.2 ↔ J1.1 (5V↔3V3) open.
 - [ ] All GND pads continuous with each other.
 - [ ] Dry-fit the female headers on the **unpowered** A7S to confirm J1 = 30-pin north row,

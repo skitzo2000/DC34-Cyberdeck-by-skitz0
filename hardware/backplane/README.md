@@ -62,7 +62,8 @@ files and the job file. `fab_v2/` is the same set unpacked, if you want to look 
 
 | | |
 |---|---|
-| [`SCHEMATIC.md`](SCHEMATIC.md) | The authoritative connectivity — every component, every net, every pin, and the A7S header fan-out. |
+| [`PINOUTS.md`](PINOUTS.md) | **Every connector, pin by pin.** J1, J2, the TFT, both radio sockets, the breakout, the solder fields, QWIIC, the console pads, the buttons and the RP2040. |
+| [`SCHEMATIC.md`](SCHEMATIC.md) | The authoritative connectivity — every component, every net, the full net list. |
 | [`BACKPLANE-DESIGN.md`](BACKPLANE-DESIGN.md) | The full design document and pin maps. |
 | [`SCHEMATIC-DIAGRAM.md`](SCHEMATIC-DIAGRAM.md) | Block-level connectivity view. |
 | [`FLIPPER-HEADER.md`](FLIPPER-HEADER.md) | The expansion header pin by pin, with what each pin can actually do on a running deck — verified against the kernel, not against a datasheet. |

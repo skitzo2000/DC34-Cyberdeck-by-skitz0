@@ -78,7 +78,7 @@ There's a longer reason too, and it's the one that matters.
 
 This deck lived for months as **one hand-built card**. Fixes went onto it live — a service
 ordering fix here, a firmware symlink there — and none got written down. The day that card
-was replaced, the deck regressed, and three defects that had been "fixed" for weeks turned
+was replaced, the deck regressed, and three fixes that had been in place for weeks turned
 out to exist nowhere but on a single SD card that no longer worked. Recovering them cost far
 more than writing them down would have.
 
@@ -97,9 +97,9 @@ The con is a milestone, not the point. Going forward, this repo is for:
 
 - **Keeping the deck buildable.** Parts go out of stock, printers change. The BOM, the STLs
   and the guide stay current, and revisions land here with their history intact.
-- **Carrying the hardware forward.** The backplane is at v2 and there's a v3's worth of
-  improvements already identified — see [`docs/KNOWN-ISSUES.md`](docs/KNOWN-ISSUES.md). Board
-  revisions ship here with the reasoning attached, not as a silent file swap.
+- **Carrying the hardware forward.** The backplane is at v2. Revisions ship here with the
+  reasoning attached, not as a silent file swap, and
+  [`docs/STATUS.md`](docs/STATUS.md) tracks what's been run on hardware as that grows.
 - **Tracking the A733 as it opens up.** Mainline support for `sun60i` is young and moving.
   The image is honest today about which parts are vendor-driver and which are mainline. As
   that balance shifts, the image shifts with it.

@@ -102,14 +102,32 @@ Convention: `Jx.n` = pin n of connector Jx. Net names are CAPS. **GND** and **+5
 
 ## 4. Power tree (PWR)
 
-> **⚠ STALE — this section describes a board that was never built.** There is **no U1 (AP2112K LDO)**,
-> **no U2 (TPS22918 load switch)** and **no `+3V3_SW` net** on the as-built v2 shield, so **PB4 is a
-> plain spare, not a radio-rail enable** and radio power **cannot** be gated or power-cycled from
-> software. The as-built tree is just two polyfuses off the native A7S rails — see
-> `a7s_backplane_skidl.py` ("NO LDO, NO load switch", the stated source of truth) and
-> [BRINGUP-V2.md](BRINGUP-V2.md) §"As-built power tree". §5's net list below repeats the same stale
-> `3V3_SW_EN` / U1 / U2 nets. Trusting this section sends you looking for a load switch that does not
-> exist while a dead radio socket goes undiagnosed.
+### As built
+
+Both rails come straight off the A7S header through a polyfuse. There is no regulator and no
+load switch on the board — `a7s_backplane_skidl.py` is the source of truth for this.
+
+```
+A7S 5V  (J1.2, J1.4)  -> F1 -> +5V   -> A1 (RP2040-Zero), J3.1 (TFT VCC), J7, J12.1
+A7S 3V3 (J1.1, J1.17) -> F2 -> +3V3  -> J5.2/J6.2 (radio sockets), C1/C2, J7, J9, J12.9, R1/R2
+RP_3V3 = A1.3V3 (the RP2040's own regulator output) -> J8/J10 control 3V3, C6
+GND = global.
+```
+
+F1 and F2 are the only links from the header rails to the board rails, so an unpopulated fuse
+position is an open rail. A wire link works in place of one — the fuse is a firebreak.
+
+Both rails are therefore live whenever the A7S is powered. **PB4 (J2.6) is a plain spare GPIO**;
+it reaches J12's `1W` position as SPARE3.
+
+For screen-and-buttons bring-up, F2 can stay empty — nothing on +3V3 is needed for that pass.
+
+### Design-vision tree (not built)
+
+The block below is the earlier design intent, kept for reference. It adds an AP2112K LDO (U1), a
+TPS22918 load switch (U2) gated by PB4, and a switched `+3V3_SW` rail. None of those parts are on
+the v2 board, and §5's power net list below is written against this version rather than the
+as-built one.
 
 ```
 +5V_IN (J1.2,J1.4) -> F1 -> +5V
@@ -122,10 +140,6 @@ Convention: `Jx.n` = pin n of connector Jx. Net names are CAPS. **GND** and **+5
 RP_3V3 = A1.3V3 (RP2040 onboard reg out) -> J8 JOY/ENC 3V3, C6(0.1u)
 GND = global.
 ```
-
-> U1 EN tied high (always on). U2 EN (`ON`) is GPIO-gated by PB4 so the host can power-cycle wedged
-> radios. **Confirm U2 exact pinout** (VIN/GND/ON/CT/VOUT) against the chosen TPS22918 variant;
-> CT pin → leave open or small cap for soft-start.
 
 ---
 

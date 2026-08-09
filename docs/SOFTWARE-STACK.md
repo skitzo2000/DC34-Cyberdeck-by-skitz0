@@ -129,7 +129,7 @@ that, any deck could impersonate any other.
 
 > **Anything done to a deck goes in the repo, in the same change.**
 
-This exists because three defects once lived only on a single hand-built card and had never
+This exists because three fixes once lived only on a single hand-built card and had never
 been committed — an ordering cycle in a systemd unit, a missing dependency, and the WiFi
 calibration symlinks. All three were invisible while one deck existed, and all three surfaced
 the moment a card got built from source.
