@@ -2,7 +2,8 @@
 
 Everything is already installed. Flash the card, put it in the deck, power it on.
 
-**Download:** [`DC34-Cyberdeck.img.xz`](../../releases/latest) (1.8 GB) from
+**Version:** 1.1
+**Download:** [`DC34-Cyberdeck.img.xz`](../../releases/latest) (1.2 GB) from
 [Releases](../../releases/latest)
 **Card:** microSD, **16 GB or larger**
 
