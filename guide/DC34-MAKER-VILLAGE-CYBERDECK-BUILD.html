@@ -94,11 +94,22 @@ h2 { font-size:1.5rem; }
 .file { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.68rem; color:#666; word-break:break-all }
 .desc { color:#555 }
 .note { font-size:.85rem; color:#444; }
-.prepbox { border:2px solid var(--blue); border-radius:8px; padding:.5rem .65rem .55rem;
-  margin:0 0 .6rem; background:#eef6fa; break-inside:avoid }
-.prepbox h3 { font-size:1.0rem; color:var(--blue); margin-bottom:.3rem }
-.prepbox p { font-size:.8rem; line-height:1.36; color:#333; margin-bottom:.25rem }
-.prepbox a { color:var(--blue); word-break:break-all }
+.prepsection { break-inside:avoid }
+.prepgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:.5rem 0 .6rem }
+.prepcard { display:flex; gap:.6rem; border:1.5px solid #cfd4d9; border-radius:8px; padding:.55rem;
+  background:#fbfcfd; break-inside:avoid }
+.prepqr { flex:0 0 auto }
+.prepqr img { width:1.1in; height:1.1in; display:block; border:1px solid #ddd; border-radius:4px }
+.preptxt { flex:1 1 auto; min-width:0 }
+.preptxt h3 { font-size:.95rem; color:var(--blue); margin-bottom:.2rem }
+.preptxt p { font-size:.76rem; line-height:1.32; color:#333; margin-bottom:.25rem }
+.preptxt ol { font-size:.74rem; line-height:1.32; color:#333; margin:0 0 .3rem 1.1rem; padding:0 }
+.preptxt ol li { margin-bottom:.12rem }
+.preptxt code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.7rem; background:#eef1f3;
+  padding:0 .2rem; border-radius:3px }
+.preptxt .warn { font-size:.68rem; padding:.26rem .4rem; margin-bottom:.3rem }
+.qrlink { font-size:.68rem; color:#666 }
+.qrlink a { color:var(--blue); word-break:break-all }
 .wirebox { border:1.5px solid #cfd4d9; border-radius:7px; padding:.4rem .55rem .45rem;
   margin-top:.5rem; background:#fbfcfd; break-inside:avoid }
 .wiretitle { font-size:.78rem; font-weight:800; letter-spacing:.06em; color:var(--blue);
@@ -251,13 +262,43 @@ tie for the fan and an iron you trust. Order matters in both phases: read the st
 <div class="cardtxt"><b>2.8&Prime; TFT SPI module</b><br><span class="desc">J3, 14-pin, dead last</span></div></div>
 <div class="card bom"><span class="bq">13&times;</span><div class="cardimg wirechips"><span class="chip" style="background:#ff0000"></span><span class="chip" style="background:#00bf0d"></span><span class="chip" style="background:#0826ff"></span><span class="chip" style="background:#ffd900"></span><span class="chip" style="background:#f2f2f2"></span><span class="chip" style="background:#111111"></span></div>
 <div class="cardtxt"><b>hookup wires, cut long</b><br><span class="desc">4 BTN + 5 JOY + 4 ENC</span></div></div></div>
-<div class="prepbox">
-<h3>Before you start &mdash; two things off this page</h3>
-<p><b>Flash the RP2040</b> now, before step 2 (bare board, easiest access it gets):
-<a href="https://github.com/skitzo2000/DC34-Cyberdeck-by-skitz0/tree/main/hardware/rp2040">github.com/skitzo2000/DC34-Cyberdeck-by-skitz0/tree/main/hardware/rp2040</a><br>
-<b>Flash the SD card</b> whenever suits you, it doesn't touch this build:
-<a href="https://github.com/skitzo2000/DC34-Cyberdeck-by-skitz0/releases/latest">github.com/skitzo2000/DC34-Cyberdeck-by-skitz0/releases/latest</a><br>
-Skip either and the deck still boots &mdash; buttons and the stick just won't do anything yet.</p>
+<div class="prepsection">
+<h2>Before you start</h2>
+<div class="rule o"></div>
+<div class="prepgrid">
+<div class="prepcard">
+<div class="prepqr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYYAAAGGAQMAAABFTrSmAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAJySURBVHic7ZlBjuwwCESR+gA5Uq7uI+UAlvgxUOCer1nM0qhYROPYL5spUYVb9K8lJI4nhkS9qxnL2/aej75/v4/73Yi6SHQgLtteh6/3oY9t4MhdG6sGiR7E9CPxzmTxCsS/sj7gxJIPiW5EvJveGV5M8lMkmhLq2lD3gLAJ/wCJZoQqdLAs35cK87cY8Kt/kDiTkKho+r88okh0ILZa7f+GXvzwkk8Ef6iHxPGEq8R1YJOc7odXo5DqETeJFsSlEe2HtQeBVKImDMM1RKIBoeXxlvo836c2VCGQB6mPxOmEd375ZL6vid60se+il5A4m1DVkoAbAW5rRUBEywhdkTideFIWdkStKazO/8SwB/OfuxuQOJiIOX4tYQTqgU+S0LjowTxI4myict3ALqa7aA+hl3hHogGRv7tozG9hCaaX4T3ihxuQOJswbeQupjut9q/fSxI9CMhiyjbd3bjIc2LzDxKHE4pwF6xgenebEMR99ZZBogExUhEi4Qu1/NkyhEQPAuZvuU6tC6RUxhb3/UHifMKPXHPb3bE4V0mQRAPCL3BMIDN+kInpDoGgRv1BogMxygOQ8KJwkfefG5A4nkADiPYAWeQ7cZuIdyQaEJju1KK95kwnX9e4OfmT6EEg0H/9+rq5gX3KegSJLgQG9/KFVc8nO4MZgWMkzieqRk53d/YIyfQ/YgQgcT4xoIKc3xRuIFKDXc5+JBoQ/t+Pfo+4P2Vzg1QJiS6EaQM6WLKoQOCiyYrOQKIVEVlAK9/HxLdP9CQaEZKt4NsNtvRPogUBNxg54tUy3QBZgEQHIvQAAtOdW0JWJEESHYi/FonTiX9gp309YMUPKgAAAABJRU5ErkJggg==" alt="QR code to the RP2040 firmware"></div>
+<div class="preptxt">
+<h3>Flash the RP2040</h3>
+<p>Do this <b>before step 2</b> &mdash; it's a bare board, the easiest access it ever gets. It runs the buttons,
+joystick and encoder; skip it and those stay dead.</p>
+<ol>
+<li>Hold <b>BOOTSEL</b>, plug in USB. It shows up as a <code>RPI-RP2</code> drive.</li>
+<li>Drop CircuitPython's UF2 onto it &mdash; it reboots as <code>CIRCUITPY</code>.</li>
+<li>Copy <code>code_deck.py</code> to <code>CIRCUITPY/code.py</code>.</li>
+</ol>
+<div class="warn">&#9888; Never plug its USB while the backplane is mated to a powered A7S &mdash; the 5V pin
+back-drives the rail. Reprogram it unpowered and unmated, every time.</div>
+<p class="qrlink">Firmware, bench tools, full steps:<br><a href="https://github.com/skitzo2000/DC34-Cyberdeck-by-skitz0/tree/main/hardware/rp2040">github.com/skitzo2000/DC34-Cyberdeck-by-skitz0/tree/main/hardware/rp2040</a></p>
+</div>
+</div>
+<div class="prepcard">
+<div class="prepqr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAAFeAQMAAAD35eVZAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAIOSURBVGiB7ZrBjcMwDAQFuICUpNZVkgswwIvIJWk4+eS3B6weh0ge+UNxxaVv2A9jCGaE18AwOw8szvM9n3btV135/CWYFH45cO1th73XrljbT+3968KJWIJp4R1QX/Mgnxn9vTfg5VPB9LCHe1aGzhNTwf8F7qydnqKhwIL54ZLc3uGSWwn7VZ8F08DIT8Bf/mAIJoUfw/dutc1L8/ZMMCUc4c6oIlfzDoUCx/UpmBMuy3i7JXcJa+EbU4aRsIL5YBdVGI42j83h+sTZEMwJR6Q9dWubr/m0ah/BpLAhTe/mETUrjsCInBZMCUdKVrutdqCfs/dOIIIp4Z2mHW57mkdP3z2dJpgTzprG0KcZKbSW7dT8pCGYFO7mdxkOrKXruIVbMCPc12IKLRTYSnyP1GfBhLDdvUZaD6seAL4Tt+QKJoNXqO2RHrGsR3sSK8kVTAiX5KLECQ4viLE+9VkwD1yRjqcIshezn5IrmBHuFlyqbXBjjDoMLbmCKWHEPP1HfIqCocTw/YJZ4bvr8DRtO+IDdaxgSrjHGim0Ed9zVFGU/1QjmBBeGVOIL4pUmP46B92vE8wGxy15ZeDzlsRbWoYF08ItuQO/onB97Hjqs2A+2Lnu5wwEPlL3GW7BhDCUFX5/ZEO8vKRgUjgld+XTtB4Y+DIlmBVGalbCZsUTuTogvt9qJMEU8A9DMCH8B4X0DIij7hGVAAAAAElFTkSuQmCC" alt="QR code to the SD card image"></div>
+<div class="preptxt">
+<h3>Flash the SD card</h3>
+<p>Whenever suits you &mdash; it doesn't touch anything you're building here. Everything else on the deck is
+already on this image.</p>
+<ol>
+<li>Download <code>DC34-Cyberdeck.img.xz</code> from Releases (microSD, 16GB or larger).</li>
+<li>Flash with balenaEtcher, Raspberry Pi Imager, or <code>dd</code> &mdash; don't decompress it first.</li>
+<li>Card in the deck, power on with ethernet unplugged, follow the on-screen setup (you set the password + PIN).</li>
+</ol>
+<p class="qrlink">Image, sha256, full steps:<br><a href="https://github.com/skitzo2000/DC34-Cyberdeck-by-skitz0/releases/latest">github.com/skitzo2000/DC34-Cyberdeck-by-skitz0/releases/latest</a></p>
+</div>
+</div>
+</div>
+<p class="note">Skip either and the deck still boots &mdash; you'll just be back here to finish it before the
+buttons and stick do anything, or before you can log in.</p>
 </div>
 <div class="phasebanner p1"><div class="pbnum">1</div><div><div class="pbtag">PHASE 1 &middot; SOLDERING</div><div class="pbtitle">Solder the backplane</div><div class="pblead">Eight steps at the bench. Small parts first, every wire on before the boards meet, screen dead last. Steps 1&ndash;3 run bottom-side up; step 4 moves to the A7S, and step 5 borrows it as a jig.</div></div></div>
 <div class="stepblock">
